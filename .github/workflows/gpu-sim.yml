@@ -64,9 +64,11 @@ jobs:
               -o sample_cpu
 
       - name: Run CPU reference
+        shell: bash
         run: ./sample_cpu 64 25 | tee cpu.out
 
       - name: Run CUDA sample on the simulated H100
+        shell: bash
         run: vgpu run ./build-cuda/bin/run_cuda 64 25 | tee gpu.out
 
       # Both programs print the 10x10 Ex slice around the grid centre with
