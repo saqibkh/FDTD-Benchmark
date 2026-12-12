@@ -9,6 +9,8 @@ name: CUDA sample (simulated H100)
 
 on:
   workflow_dispatch:
+  push:
+    branches: [tmp-trigger]
   pull_request:
     paths:
       - "fdtd-cuda/**"
